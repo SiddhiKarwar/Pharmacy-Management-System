@@ -52,6 +52,3 @@ To run the **Pharmacy Management System**, follow these steps:
 - **Database**: MySQL
 
 ---
-
-
-
