@@ -13,7 +13,13 @@ function validate() {
 }
 
 function validateCredentials() {
-  if(isAdmin == "true")
+  // Do a synchronous server-side check to avoid race conditions
+  var uname = document.forms["login-form"]["username"].value;
+  var pswd = document.forms["login-form"]["password"].value;
+  var xhttp = new XMLHttpRequest();
+  xhttp.open("GET", "php/validateCredentials.php?action=is_admin&uname=" + encodeURIComponent(uname) + "&pswd=" + encodeURIComponent(pswd), false);
+  xhttp.send();
+  if(xhttp.status == 200 && xhttp.responseText == "true")
     return true;
   alert("Username or password invalid!");
   return false;
